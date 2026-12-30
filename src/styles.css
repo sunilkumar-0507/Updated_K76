@@ -1,7 +1,7 @@
 @font-face { font-family: Sora; src: url('/fonts/sora.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
 
 /* --mist is the one colour: a pale, cool silver. Use it under black text or on black, never as text on white. */
-:root { --mist: #dce6ee; --btn: var(--mist); --gut: clamp(1.4rem, 5vw, 6rem); --bar: 92px; --ease: cubic-bezier(.65, 0, .15, 1); --out: cubic-bezier(.16, 1, .3, 1); }
+:root { --mist: #dce6ee; --btn: var(--mist); --gut: clamp(1.4rem, 7.7vw, 7rem); --bar: 92px; --ease: cubic-bezier(.65, 0, .15, 1); --out: cubic-bezier(.16, 1, .3, 1); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #000; color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 1rem); }
 body { font: 300 1.0625rem/1.85 Sora, 'Helvetica Neue', Arial, sans-serif; color: #fff; background: #000; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -59,7 +59,7 @@ main:focus { outline: none; }
 @keyframes drift { from { transform: translate(-6%, -5%) scale(.92); } to { transform: translate(12%, 9%) scale(1.1); } }
 
 .site-header { position: fixed; inset: 12px 0 auto; z-index: 100; color: #fff; }
-.site-header .bar { position: relative; width: calc(100% - 2 * clamp(.75rem, 3vw, 4rem)); padding-inline: clamp(1.1rem, 2vw, 2rem); }
+.site-header .bar { position: relative; --pad: clamp(.65rem, 2vw, 2rem); width: calc(100% - 2 * (var(--gut) - var(--pad))); max-width: calc(1680px - 2 * (var(--gut) - var(--pad))); padding-inline: var(--pad); }
 .site-header .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 18px; background: linear-gradient(160deg, rgb(30 36 41 / .8), rgb(8 10 12 / .84)); box-shadow: var(--rim), 0 20px 50px -24px rgb(0 0 0 / .7); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
 .bar { height: calc(var(--bar) - 20px); display: flex; align-items: center; gap: 2rem; }
 .logo { width: 108px; height: auto; }
@@ -256,7 +256,7 @@ address { font-style: normal; color: var(--soft); }
   .logo { width: 88px; }
   .bar .btn { display: none; }
   .burger { display: block; margin-left: auto; font: 400 1rem Sora, sans-serif; color: #fff; background: none; border: 0; padding: .9rem 0 .9rem 1rem; cursor: pointer; }
-  .site-header nav { position: fixed; inset: calc(var(--bar) + 2px) clamp(.75rem, 3vw, 4rem) auto; max-height: calc(100dvh - var(--bar) - 14px); border-radius: 18px; background: linear-gradient(160deg, rgb(38 45 51 / .82), rgb(8 10 12 / .88)); box-shadow: var(--rim); -webkit-backdrop-filter: blur(26px) saturate(1.4); backdrop-filter: blur(26px) saturate(1.4); flex-direction: column; gap: 0; padding: 1.25rem 1.5rem 1.75rem; overflow: auto; visibility: hidden; opacity: 0; transform: translateY(-14px); transition: opacity .4s, transform .6s var(--out), visibility 0s .4s; }
+  .site-header nav { position: fixed; inset: calc(var(--bar) + 2px) calc(var(--gut) - clamp(.65rem, 2vw, 2rem)) auto; max-height: calc(100dvh - var(--bar) - 14px); border-radius: 18px; background: linear-gradient(160deg, rgb(38 45 51 / .82), rgb(8 10 12 / .88)); box-shadow: var(--rim); -webkit-backdrop-filter: blur(26px) saturate(1.4); backdrop-filter: blur(26px) saturate(1.4); flex-direction: column; gap: 0; padding: 1.25rem 1.5rem 1.75rem; overflow: auto; visibility: hidden; opacity: 0; transform: translateY(-14px); transition: opacity .4s, transform .6s var(--out), visibility 0s .4s; }
   .open nav { visibility: visible; opacity: 1; transform: none; transition: opacity .4s, transform .6s var(--out); }
   .site-header nav a { font-size: 1.7rem; font-weight: 300; letter-spacing: -.02em; padding: .8rem 0; background: none; }
   .site-header nav a.active { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
