@@ -40,7 +40,7 @@ export function Splash() {
     import('../gl/ink.js').then(({ playInk }) => {
       if (gone) return
       ink = playInk(canvas.current, { half: () => Math.min(innerWidth * 0.34, 300), onBlack: open })
-      watch = setTimeout(open, 6000) // a device too slow for the full film goes straight in
+      watch = setTimeout(open, 7000) // a device too slow for the full film goes straight in
       addEventListener('pointerdown', skip); addEventListener('keydown', skip)
     }).catch(open)
     return () => { quit(); clearTimeout(timer); root.classList.remove('splash-out') }
@@ -98,13 +98,16 @@ export function Monolith() {
       v.style.transform = `perspective(1400px) rotateY(${(at[0] * 3.5).toFixed(3)}deg) rotateX(${(-at[1] * 2.5).toFixed(3)}deg) translate3d(${(at[0] * 12).toFixed(2)}px, ${(at[1] * 8).toFixed(2)}px, 0)`
       raf = Math.hypot(goal[0] - at[0], goal[1] - at[1]) > 0.002 ? requestAnimationFrame(tick) : 0
     }
-    const sync = () => { if (seen && !document.hidden) v.play().catch(() => {}); else v.pause() }
+    // the video waits for the ink splash, so the two never compete for the graphics card
+    const busy = () => document.documentElement.classList.contains('splash-on')
+    const sync = () => { if (seen && !document.hidden && !busy()) v.play().catch(() => {}); else v.pause() }
     addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch' || !seen) return
       goal[0] = e.clientX / innerWidth * 2 - 1; goal[1] = e.clientY / innerHeight * 2 - 1
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) }
     }, { signal: off.signal, passive: true })
     document.addEventListener('visibilitychange', sync, { signal: off.signal })
+    if (busy()) { const mo = new MutationObserver(() => { if (!busy()) { mo.disconnect(); sync() } }); mo.observe(document.documentElement, { attributeFilter: ['class'] }); off.signal.addEventListener('abort', () => mo.disconnect()) }
     v.muted = true // React does not write the attribute, and autoplay rules need it
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync() })
     io.observe(el)
