@@ -1,6 +1,6 @@
 # K76 Business Solutions website
 
-React 19 and React Router, with a Blender-rendered hero lit live in WebGL, prerendered to static HTML for search engines.
+React 19 and React Router, with a Blender-rendered hero animation, prerendered to static HTML for search engines.
 
 | Command | What it does |
 | --- | --- |
@@ -8,9 +8,9 @@ React 19 and React Router, with a Blender-rendered hero lit live in WebGL, prere
 | `npm run dev` | Development server |
 | `npm run build` | Build the site into `dist/` |
 | `npm run preview` | Serve `dist/` at http://localhost:4176 with the live URL rules |
-| `npm run pack -- <folder>` | Compress new Blender layers into `public/creature` |
+| `npm run pack -- <folder>` | Encode rendered hero frames into `public/hero` and rebuild `public/og.jpg` |
 
-**The hero creature** is an original K76 character, sculpted in `scripts/blender/serpent.py`. To render it again with Blender 4.5: set `FINAL=1`, run `blender -b --factory-startup -P scripts/blender/serpent.py -- <folder> 1700 110 0.026`, then run the pack command.
+**The hero animation** is the K76 logo cut into blades that ripple apart and lock back together, an 8 second seamless loop. It is built from `src/logo-path.js` by `scripts/blender/monolith.py`. To render it again: `pip install bpy shapely`, run `python scripts/blender/monolith.py <folder>` (about 40 minutes on 4 CPU cores, and it resumes if stopped), then run the pack command. Visitors who prefer reduced motion or save data see the still logo.
 
 **Editing content:** text, services, roles and contact details are in `src/data/site.js`; articles in `src/data/posts.js`; page titles and descriptions in `src/data/seo.js`.
 

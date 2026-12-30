@@ -78,27 +78,39 @@ export function Drip({ seed = 1, color = '#000', gloss = '#fff', height = 160, l
   )
 }
 
-/* ---------- Creature: a Blender render lit live in the browser, falls back to a still ---------- */
-export function Creature() {
-  const canvas = useRef(null)
-  const [state, setState] = useState('idle') // idle | live | still
+/* ---------- Monolith: the K76 mark as a kinetic sculpture, path traced in Blender (scripts/blender/monolith.py) ---------- */
+export function Monolith() {
+  const box = useRef(null), video = useRef(null)
   useEffect(() => {
-    if (reduced()) { setState('still'); return }
-    let api, gone = false
-    import('../gl/creature.js')
-      .then(({ mountCreature }) => {
-        if (gone) return
-        api = mountCreature(canvas.current, { onReady: () => !gone && setState('live') })
-        return api.ready
-      })
-      .catch(() => { if (!gone) setState('still') })
-    return () => { gone = true; api?.dispose() }
+    if (reduced() || navigator.connection?.saveData) return // the poster is the finished mark
+    const el = box.current, v = video.current, off = new AbortController()
+    let seen = false, raf = 0, last = 0
+    const at = [0, 0], goal = [0, 0]
+    // the sculpture leans a little towards the pointer
+    const tick = (now) => {
+      const k = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) * 3); last = now
+      for (const i of [0, 1]) at[i] += (goal[i] - at[i]) * k
+      v.style.transform = `perspective(1400px) rotateY(${(at[0] * 3.5).toFixed(3)}deg) rotateX(${(-at[1] * 2.5).toFixed(3)}deg) translate3d(${(at[0] * 12).toFixed(2)}px, ${(at[1] * 8).toFixed(2)}px, 0)`
+      raf = Math.hypot(goal[0] - at[0], goal[1] - at[1]) > 0.002 ? requestAnimationFrame(tick) : 0
+    }
+    const sync = () => { if (seen && !document.hidden) v.play().catch(() => {}); else v.pause() }
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || !seen) return
+      goal[0] = e.clientX / innerWidth * 2 - 1; goal[1] = e.clientY / innerHeight * 2 - 1
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) }
+    }, { signal: off.signal, passive: true })
+    document.addEventListener('visibilitychange', sync, { signal: off.signal })
+    v.muted = true // React does not write the attribute, and autoplay rules need it
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync() })
+    io.observe(el)
+    return () => { off.abort(); io.disconnect(); cancelAnimationFrame(raf); v.pause() }
   }, [])
   return (
-    <div className={`creature is-${state}`} aria-hidden="true">
-      <canvas ref={canvas} />
-      {state === 'still' && <img src="/img/creature.webp" alt="" />}
-      <noscript><img src="/img/creature.webp" alt="" /></noscript>
+    <div ref={box} className="monolith" aria-hidden="true">
+      <video ref={video} poster="/hero/k76.webp" width="1200" height="1000" muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1}>
+        <source src="/hero/k76-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' />
+        <source src="/hero/k76.mp4" type="video/mp4" />
+      </video>
     </div>
   )
 }

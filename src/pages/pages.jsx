@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import { SITE, SERVICES, PROCESS, VALUES, QUOTES, INDUSTRIES, ROLES, BENEFITS } from '../data/site.js'
 import { POSTS, readTime } from '../data/posts.js'
-import { Arrow, Button, CTA, Drip, Faqs, PageHero, Creature, WhatsAppForm } from '../components/ui.jsx'
+import { Arrow, Button, CTA, Drip, Faqs, PageHero, Monolith, WhatsAppForm } from '../components/ui.jsx'
 
 const ServiceRows = ({ skip }) => (
   <ul className="rows">
@@ -20,7 +20,7 @@ export function Home() {
   return (
     <>
       <section className="dark hero">
-        <Creature />
+        <Monolith />
         <div className="wrap hero-copy">
           <h1><span>Build smarter. </span><span>Market better. </span><span>Grow faster.</span></h1>
           <p className="lede">K76 is one team for digital marketing, software, branding and AI automation. We help businesses in Chennai, Tenkasi and across India grow.</p>
