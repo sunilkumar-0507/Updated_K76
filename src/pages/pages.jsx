@@ -13,7 +13,7 @@ const ServiceRows = ({ skip }) => (
 )
 const Pairs = ({ items, ordered }) => {
   const T = ordered ? 'ol' : 'ul'
-  return <T className={`pairs${ordered ? ' steps' : ''}`}>{items.map(([h, p]) => <li key={h}><h3>{h}</h3><p>{p}</p></li>)}</T>
+  return <T className={`pairs${ordered ? ' steps' : ''}`}>{items.map(([h, p]) => <li key={h} className={ordered ? 'glass' : undefined} data-reveal><h3>{h}</h3><p>{p}</p></li>)}</T>
 }
 
 export function Home() {
@@ -41,7 +41,7 @@ export function Home() {
         <Link className="link" to="/about">Read our story <Arrow /></Link>
       </section>
 
-      <section className="dark has-blades">
+      <section className="dark glow has-blades">
         <Blades seed={8} color="#fff" />
         <div className="wrap section">
           <div className="head" data-reveal><h2>How a project runs.</h2><p>Four stages, one point of contact and no surprises on the invoice.</p></div>
@@ -50,12 +50,12 @@ export function Home() {
         <div className="wrap section quotes">
           <h2 data-reveal>What clients say.</h2>
           <div className="quote-grid">
-            {QUOTES.map(([q, n, r]) => <figure key={n} data-reveal><blockquote>“{q}”</blockquote><figcaption><b>{n}</b> {r}</figcaption></figure>)}
+            {QUOTES.map(([q, n, r]) => <figure key={n} className="glass" data-reveal><blockquote>“{q}”</blockquote><figcaption><b>{n}</b> {r}</figcaption></figure>)}
           </div>
         </div>
       </section>
 
-      <section className="light mist has-blades">
+      <section className="light mist glow has-blades">
         <Blades seed={12} />
         <div className="wrap section">
           <div className="head" data-reveal><h2>Advice you can use this week.</h2><p>Short, practical guides from the people who do the work.</p></div>
@@ -94,7 +94,7 @@ export function About() {
           </div>
         </div>
       </section>
-      <section className="dark has-blades">
+      <section className="dark glow has-blades">
         <Blades seed={9} color="#fff" />
         <div className="wrap section split">
           <h2 data-reveal>Milestones</h2>
@@ -118,7 +118,7 @@ export function Services() {
       <section className="light has-blades"><Blades seed={6} />
         <div className="wrap section"><h2 className="vh">Our services</h2><ServiceRows /></div>
       </section>
-      <section className="dark has-blades">
+      <section className="dark glow has-blades">
         <Blades seed={14} color="#fff" />
         <div className="wrap section"><div className="head" data-reveal><h2>The same four stages, every time.</h2></div><Pairs items={PROCESS} ordered /></div>
         <div className="wrap section split">
@@ -144,11 +144,11 @@ export function Service() {
         <div className="wrap section"><div className="head" data-reveal><h2>What is included</h2></div><Pairs items={s.items} /></div>
         {s.body.map(([h, p]) => <div className="wrap section split tight" key={h} data-reveal><h2>{h}</h2><p className="prose">{p}</p></div>)}
       </section>
-      <section className="dark has-blades">
+      <section className="dark glow has-blades">
         <Blades seed={SERVICES.indexOf(s) + 30} color="#fff" />
         <div className="wrap section split"><h2 data-reveal>Common questions</h2><Faqs items={s.faqs} /></div>
       </section>
-      <section className="light mist has-blades">
+      <section className="light mist glow has-blades">
         <Blades seed={SERVICES.indexOf(s) + 40} />
         <div className="wrap section"><div className="head" data-reveal><h2>Works well with</h2></div><ServiceRows skip={s.slug} /></div>
       </section>
@@ -159,7 +159,7 @@ export function Service() {
 
 const PostList = ({ posts }) => (
   <ul className="posts">
-    {posts.map((p) => <li key={p.slug} data-reveal><Link to={`/blog/${p.slug}`}><span>{p.topic}, {readTime(p)} min read</span><h3>{p.title}</h3><p>{p.desc}</p></Link></li>)}
+    {posts.map((p) => <li key={p.slug} data-reveal><Link className="glass" to={`/blog/${p.slug}`}><span>{p.topic}, {readTime(p)} min read</span><h3>{p.title}</h3><p>{p.desc}</p></Link></li>)}
   </ul>
 )
 
@@ -225,7 +225,7 @@ export function Careers() {
         </div>
         <div className="wrap section"><div className="head" data-reveal><h2>What you can expect from us</h2></div><Pairs items={BENEFITS} /></div>
       </section>
-      <section className="dark has-blades" id="apply">
+      <section className="dark glow has-blades" id="apply">
         <Blades seed={18} color="#fff" />
         <div className="wrap section split">
           <div><h2>Apply</h2><p className="muted">Tell us about yourself and the role you want. We read every application.</p></div>
@@ -243,7 +243,7 @@ export function Contact() {
   useEffect(() => { setService(SERVICES.find((s) => s.slug === new URLSearchParams(search).get('service'))?.name || '') }, [search])
   return (
     <>
-      <section className="dark page-hero wrap contact">
+      <section className="dark glow page-hero wrap contact">
         <div>
           <h1>Let’s talk about your business.</h1>
           <p className="lede">Tell us what you are working on. We reply within one business day, and the first 30-minute consultation is free.</p>
@@ -257,7 +257,7 @@ export function Contact() {
         <WhatsAppForm heading="New project enquiry" source="the K76 website" whatsapp={SITE.whatsapp} email={SITE.email} submit="Send enquiry"
           fields={[...PERSON, { name: 'business', label: 'Business name', autoComplete: 'organization' }, { name: 'service', label: 'Service', wide: true, required: true, options: [...SERVICES.map((s) => s.name), 'Not sure yet'], defaultValue: service }, { name: 'message', label: 'Your project, goals and timeline', area: true, required: true }]} />
       </section>
-      <section className="light mist has-blades"><Blades seed={22} />
+      <section className="light mist glow has-blades"><Blades seed={22} />
         <div className="wrap section split">
           <div><h2>Our office</h2>
             <address className="office">{SITE.address.street}, {SITE.address.locality}, {SITE.address.region} {SITE.address.zip}</address>

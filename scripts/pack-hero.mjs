@@ -18,9 +18,9 @@ const data = (f, type) => `data:${type};base64,${readFileSync(f).toString('base6
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] })
 const page = await browser.newPage()
 await page.setViewport({ width: 1200, height: 630 })
-await page.setContent(`<style>@font-face{font-family:A;src:url(${data('public/fonts/archivo.woff2', 'font/woff2')});font-weight:100 900;font-stretch:62% 125%}
+await page.setContent(`<style>@font-face{font-family:A;src:url(${data('public/fonts/sora.woff2', 'font/woff2')});font-weight:100 800}
 *{margin:0}body{background:#000;color:#fff;height:630px;position:relative;overflow:hidden}img{position:absolute;right:-6px;top:-10px;height:640px}svg{position:absolute;left:64px;top:60px;width:190px}
-h1{position:absolute;left:64px;bottom:62px;font:800 50px/56px A;font-stretch:125%;letter-spacing:-.035em}</style>
+h1{position:absolute;left:64px;bottom:62px;font:300 54px/66px A;letter-spacing:-.03em}</style>
 <img src="${data(`${out}/k76.webp`, 'image/webp')}"><svg viewBox="${LOGO_VIEWBOX}"><path fill="#fff" fill-rule="evenodd" d="${LOGO_PATH}"/></svg><h1>Build smarter.<br>Market better.<br>Grow faster.</h1>`)
 await page.evaluate(() => document.fonts.ready)
 await page.screenshot({ path: 'public/og.jpg', type: 'jpeg', quality: 90 })

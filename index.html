@@ -11,8 +11,19 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function (d) {
+        d.classList.add('js')
+        // Ink splash: home page, once per visit. Set here so the page never flashes first.
+        try {
+          if (location.pathname === '/' && !sessionStorage.k76 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('splash-on')
+            setTimeout(function () { d.classList.remove('splash-on') }, 9000) // never trap a visitor
+          }
+        } catch (e) {}
+      })(document.documentElement)
+    </script>
     <!-- Google Tag Manager and Analytics: same IDs as the previous site, live domain only -->
     <script>
       if (/(^|\.)k76\.in$/.test(location.hostname)) addEventListener('load', function () {

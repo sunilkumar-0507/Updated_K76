@@ -20,6 +20,34 @@ export const Button = ({ to, href, children, ghost, ...rest }) => {
   return <button className={cls} {...rest}>{inner}</button>
 }
 
+/* ---------- Splash: black ink is absorbed into the mark, then floods into the home page ---------- */
+export function Splash() {
+  const canvas = useRef(null)
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    const root = document.documentElement
+    if (!root.classList.contains('splash-on')) { setDone(true); return }
+    let ink, gone = false, timer, watch
+    const quit = () => { gone = true; clearTimeout(watch); ink?.stop(); removeEventListener('pointerdown', skip); removeEventListener('keydown', skip) }
+    const open = () => {
+      if (gone) return
+      quit()
+      try { sessionStorage.k76 = 1 } catch { /* storage blocked: it simply plays again next time */ }
+      root.classList.add('splash-out'); root.classList.remove('splash-on')
+      timer = setTimeout(() => { root.classList.remove('splash-out'); setDone(true) }, 700)
+    }
+    const skip = (e) => { if (e.type !== 'keydown' || ['Escape', 'Enter', ' ', 'Tab'].includes(e.key)) open() }
+    import('../gl/ink.js').then(({ playInk }) => {
+      if (gone) return
+      ink = playInk(canvas.current, { half: () => Math.min(innerWidth * 0.34, 300), onBlack: open })
+      watch = setTimeout(open, 6000) // a device too slow for the full film goes straight in
+      addEventListener('pointerdown', skip); addEventListener('keydown', skip)
+    }).catch(open)
+    return () => { quit(); clearTimeout(timer); root.classList.remove('splash-out') }
+  }, [])
+  return done ? null : <div className="splash" aria-hidden="true"><canvas ref={canvas} /></div>
+}
+
 /* ---------- Blades: the section above ends in the same blades as the hero mark, sliding out as you scroll ---------- */
 const W = 2400, PITCH = 30, GAP = 1.5, CUT = 9
 const wave = (x, seed, move) => 0.5 + 0.32 * Math.sin(x * 0.0052 + seed * 1.7 - move) + 0.18 * Math.sin(x * 0.0117 + seed * 0.9 + move * 0.6)
@@ -129,7 +157,7 @@ export function WhatsAppForm({ heading, source, fields, submit, whatsapp, email 
     window.open(url, '_blank', 'noopener')
   }
   return (
-    <form className="form" onSubmit={onSubmit}>
+    <form className="form glass" onSubmit={onSubmit}>
       {fields.map(({ name, label, options, area, wide, ...f }) => (
         <label key={name} className={wide || area ? 'wide' : ''}>
           <span>{label}{!f.required && <small> (optional)</small>}</span>

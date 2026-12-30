@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { NAV, SERVICES, SITE } from './data/site.js'
 import { seoFor } from './data/seo.js'
-import { Button, Blades, Logo, reduced } from './components/ui.jsx'
+import { Button, Blades, Logo, Splash, reduced } from './components/ui.jsx'
 import * as P from './pages/pages.jsx'
 
 function Header({ path }) {
@@ -106,18 +106,19 @@ export default function App() {
     }
     if (reduced()) { swap(); return }
     setPhase('cover')
-    const a = setTimeout(() => { swap(); setPhase('leave') }, 480)
+    const a = setTimeout(() => { swap(); setPhase('leave') }, 640)
     return () => clearTimeout(a)
   }, [location]) // eslint-disable-line
   useEffect(() => {
     if (first.current) { first.current = false; return }
     if (phase !== 'leave') return
-    const b = setTimeout(() => setPhase('idle'), 720)
+    const b = setTimeout(() => setPhase('idle'), 1000)
     return () => clearTimeout(b)
   }, [phase])
 
   return (
     <>
+      <Splash />
       <a className="skip" href="#main">Skip to content</a>
       <Header path={path} />
       <main id="main" ref={main} tabIndex={-1}>
