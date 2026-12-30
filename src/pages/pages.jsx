@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import { SITE, SERVICES, PROCESS, VALUES, QUOTES, INDUSTRIES, ROLES, BENEFITS } from '../data/site.js'
 import { POSTS, readTime } from '../data/posts.js'
-import { Arrow, Button, CTA, Drip, Faqs, PageHero, Monolith, WhatsAppForm } from '../components/ui.jsx'
+import { Arrow, Button, CTA, Blades, Faqs, PageHero, Monolith, WhatsAppForm } from '../components/ui.jsx'
 
 const ServiceRows = ({ skip }) => (
   <ul className="rows">
@@ -28,8 +28,8 @@ export function Home() {
         </div>
       </section>
 
-      <section className="light has-drip">
-        <Drip seed={3} />
+      <section className="light has-blades">
+        <Blades seed={3} />
         <div className="wrap section">
           <div className="head" data-reveal><h2>Everything growth needs, bonded into one team.</h2><p>Hire us for a single service or hand over the whole system. Either way, one team is accountable for the result.</p></div>
           <ServiceRows />
@@ -41,8 +41,8 @@ export function Home() {
         <Link className="link" to="/about">Read our story <Arrow /></Link>
       </section>
 
-      <section className="dark has-drip">
-        <Drip seed={8} color="#fff" gloss="#000" />
+      <section className="dark has-blades">
+        <Blades seed={8} color="#fff" />
         <div className="wrap section">
           <div className="head" data-reveal><h2>How a project runs.</h2><p>Four stages, one point of contact and no surprises on the invoice.</p></div>
           <Pairs items={PROCESS} ordered />
@@ -55,8 +55,8 @@ export function Home() {
         </div>
       </section>
 
-      <section className="light has-drip">
-        <Drip seed={12} />
+      <section className="light mist has-blades">
+        <Blades seed={12} />
         <div className="wrap section">
           <div className="head" data-reveal><h2>Advice you can use this week.</h2><p>Short, practical guides from the people who do the work.</p></div>
           <PostList posts={POSTS.slice(0, 3)} />
@@ -79,8 +79,8 @@ export function About() {
           <p>So we built the partner we wished existed. Today we deliver websites, CRMs, brand identities, advertising campaigns and AI automations for founders and growing companies across India, from Tenkasi to Chennai and beyond.</p>
         </div>
       </section>
-      <section className="light has-drip">
-        <Drip seed={5} />
+      <section className="light has-blades">
+        <Blades seed={5} />
         <div className="wrap section">
           <div className="head" data-reveal><h2>What we hold ourselves to.</h2></div>
           <Pairs items={VALUES} />
@@ -94,8 +94,8 @@ export function About() {
           </div>
         </div>
       </section>
-      <section className="dark has-drip">
-        <Drip seed={9} color="#fff" gloss="#000" />
+      <section className="dark has-blades">
+        <Blades seed={9} color="#fff" />
         <div className="wrap section split">
           <h2 data-reveal>Milestones</h2>
           <dl className="timeline" data-reveal>
@@ -115,11 +115,11 @@ export function Services() {
   return (
     <>
       <PageHero title="Marketing, software, branding and AI services." intro="From a first ad campaign to a custom ERP, the work is planned together and delivered by one team." />
-      <section className="light has-drip"><Drip seed={6} />
+      <section className="light has-blades"><Blades seed={6} />
         <div className="wrap section"><h2 className="vh">Our services</h2><ServiceRows /></div>
       </section>
-      <section className="dark has-drip">
-        <Drip seed={14} color="#fff" gloss="#000" />
+      <section className="dark has-blades">
+        <Blades seed={14} color="#fff" />
         <div className="wrap section"><div className="head" data-reveal><h2>The same four stages, every time.</h2></div><Pairs items={PROCESS} ordered /></div>
         <div className="wrap section split">
           <h2 data-reveal>Industries we serve</h2>
@@ -139,17 +139,17 @@ export function Service() {
       <PageHero title={s.h1} intro={s.intro} crumbs={[['Services', '/services'], [s.name, `/services/${s.slug}`]]}>
         <div className="actions"><Button to={`/contact?service=${s.slug}`}>Discuss your project</Button></div>
       </PageHero>
-      <section className="light has-drip">
-        <Drip seed={SERVICES.indexOf(s) + 20} />
+      <section className="light has-blades">
+        <Blades seed={SERVICES.indexOf(s) + 20} />
         <div className="wrap section"><div className="head" data-reveal><h2>What is included</h2></div><Pairs items={s.items} /></div>
         {s.body.map(([h, p]) => <div className="wrap section split tight" key={h} data-reveal><h2>{h}</h2><p className="prose">{p}</p></div>)}
       </section>
-      <section className="dark has-drip">
-        <Drip seed={SERVICES.indexOf(s) + 30} color="#fff" gloss="#000" />
+      <section className="dark has-blades">
+        <Blades seed={SERVICES.indexOf(s) + 30} color="#fff" />
         <div className="wrap section split"><h2 data-reveal>Common questions</h2><Faqs items={s.faqs} /></div>
       </section>
-      <section className="light has-drip">
-        <Drip seed={SERVICES.indexOf(s) + 40} />
+      <section className="light mist has-blades">
+        <Blades seed={SERVICES.indexOf(s) + 40} />
         <div className="wrap section"><div className="head" data-reveal><h2>Works well with</h2></div><ServiceRows skip={s.slug} /></div>
       </section>
       <CTA to={`/contact?service=${s.slug}`} />
@@ -169,7 +169,7 @@ export function Blog() {
   return (
     <>
       <PageHero title="Practical advice for growing businesses." intro="Guides on marketing, software, branding and AI, written by the people at K76 who do this work every day." />
-      <section className="light has-drip"><Drip seed={7} />
+      <section className="light has-blades"><Blades seed={7} />
         <div className="wrap section">
           <h2 className="vh">Articles</h2>
           <div className="filters" role="group" aria-label="Filter by topic">{topics.map((t) => <button key={t} aria-pressed={t === topic} onClick={() => setTopic(t)}>{t}</button>)}</div>
@@ -194,7 +194,7 @@ export function Post() {
           <h1>{p.title}</h1>
           <p className="meta">By the K76 team. <time dateTime={p.date}>{date}</time>. {readTime(p)} min read.</p>
         </header>
-        <div className="light has-drip"><Drip seed={POSTS.indexOf(p) + 50} />
+        <div className="light has-blades"><Blades seed={POSTS.indexOf(p) + 50} />
           <div className="wrap section article">
             {p.body.map(([t, c], i) => t === 'h' ? <h2 key={i}>{c}</h2> : t === 'l' ? <ul key={i}>{c.map((x) => <li key={x}>{x}</li>)}</ul> : <p key={i}>{c}</p>)}
             <p className="article-end">Need a hand with this? See our <Link to={`/services/${service.slug}`}>{service.name} services</Link>, or <Link to="/contact">book a free consultation</Link>.</p>
@@ -218,15 +218,15 @@ export function Careers() {
   return (
     <>
       <PageHero title="Do work you would sign your name to." intro="We are a small, senior team that values craft, ownership and long careers. If that sounds like you, we would like to talk." />
-      <section className="light has-drip"><Drip seed={16} />
+      <section className="light has-blades"><Blades seed={16} />
         <div className="wrap section">
           <div className="head" data-reveal><h2>Open roles</h2></div>
           <ul className="rows roles">{ROLES.map(([t, l, k]) => <li key={t}><a href="#apply" onClick={() => setRole(t)}><h3>{t}</h3><p>{l}. {k}.</p><Arrow /></a></li>)}</ul>
         </div>
         <div className="wrap section"><div className="head" data-reveal><h2>What you can expect from us</h2></div><Pairs items={BENEFITS} /></div>
       </section>
-      <section className="dark has-drip" id="apply">
-        <Drip seed={18} color="#fff" gloss="#000" />
+      <section className="dark has-blades" id="apply">
+        <Blades seed={18} color="#fff" />
         <div className="wrap section split">
           <div><h2>Apply</h2><p className="muted">Tell us about yourself and the role you want. We read every application.</p></div>
           <WhatsAppForm heading="Job application" source="K76 Careers page" whatsapp={SITE.whatsapp} email={SITE.email} submit="Send application"
@@ -257,7 +257,7 @@ export function Contact() {
         <WhatsAppForm heading="New project enquiry" source="the K76 website" whatsapp={SITE.whatsapp} email={SITE.email} submit="Send enquiry"
           fields={[...PERSON, { name: 'business', label: 'Business name', autoComplete: 'organization' }, { name: 'service', label: 'Service', wide: true, required: true, options: [...SERVICES.map((s) => s.name), 'Not sure yet'], defaultValue: service }, { name: 'message', label: 'Your project, goals and timeline', area: true, required: true }]} />
       </section>
-      <section className="light has-drip"><Drip seed={22} />
+      <section className="light mist has-blades"><Blades seed={22} />
         <div className="wrap section split">
           <div><h2>Our office</h2>
             <address className="office">{SITE.address.street}, {SITE.address.locality}, {SITE.address.region} {SITE.address.zip}</address>

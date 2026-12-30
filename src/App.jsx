@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { NAV, SERVICES, SITE } from './data/site.js'
 import { seoFor } from './data/seo.js'
-import { Button, Drip, Logo, reduced } from './components/ui.jsx'
+import { Button, Blades, Logo, reduced } from './components/ui.jsx'
 import * as P from './pages/pages.jsx'
 
 function Header({ path }) {
@@ -88,7 +88,7 @@ export default function App() {
   useReveal(path)
 
   useEffect(() => { history.scrollRestoration = 'manual' }, [])
-  // On navigation: liquid falls from the header, the page swaps behind it, and it drains away.
+  // On navigation: blades drop from the header, the page swaps behind them, and they slide away.
   useEffect(() => {
     if (location === shown) return
     if (norm(location.pathname) === path) {
@@ -106,12 +106,12 @@ export default function App() {
     }
     if (reduced()) { swap(); return }
     setPhase('cover')
-    const a = setTimeout(() => { swap(); setPhase('drain') }, 480)
+    const a = setTimeout(() => { swap(); setPhase('leave') }, 480)
     return () => clearTimeout(a)
   }, [location]) // eslint-disable-line
   useEffect(() => {
     if (first.current) { first.current = false; return }
-    if (phase !== 'drain') return
+    if (phase !== 'leave') return
     const b = setTimeout(() => setPhase('idle'), 720)
     return () => clearTimeout(b)
   }, [phase])
@@ -134,7 +134,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <div className={`curtain ${phase}`} aria-hidden="true"><div /><Drip seed={2} live={false} /></div>
+      <div className={`curtain ${phase}`} aria-hidden="true"><div /><Blades seed={2} live={false} /></div>
     </>
   )
 }

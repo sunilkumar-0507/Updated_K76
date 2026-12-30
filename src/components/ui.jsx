@@ -20,60 +20,37 @@ export const Button = ({ to, href, children, ghost, ...rest }) => {
   return <button className={cls} {...rest}>{inner}</button>
 }
 
-/* ---------- Drip: a liquid edge that hangs from the section above and stretches with scroll ---------- */
-const W = 2400
-function makeDrips(seed) {
-  let s = seed * 7919 + 17
-  const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
-  const out = []
-  for (let x = 20; x < W; x += 34 + r() * 120) { const len = 12 + r() ** 2 * 128; out.push({ x, len, w: 7 + r() * 5 + len * 0.05, lag: r() }) }
-  return out
-}
-function edge(drips, k, H) {
-  const y = (x) => {
-    let v = 5 + 3 * Math.sin(x * 0.011) + 2 * Math.sin(x * 0.027)
-    for (const d of drips) {
-      const t = (x - d.x) / d.w
-      if (t > -4 && t < 4) v += d.len * k(d) * (0.74 * Math.exp(-(Math.abs(t) ** 3.4)) + 0.26 * Math.exp(-t * t * 0.42))
-    }
-    return Math.min(v, H - 1)
+/* ---------- Blades: the section above ends in the same blades as the hero mark, sliding out as you scroll ---------- */
+const W = 2400, PITCH = 30, GAP = 1.5, CUT = 9
+const wave = (x, seed, move) => 0.5 + 0.32 * Math.sin(x * 0.0052 + seed * 1.7 - move) + 0.18 * Math.sin(x * 0.0117 + seed * 0.9 + move * 0.6)
+function blades(seed, open, move, H) {
+  let p = ''
+  for (let x = 0; x < W; x += PITCH) {
+    const y = 6 + (H - CUT - 8) * open * wave(x, seed, move) // the slanted foot is the cut of the logo
+    p += `M${x} 0H${x + PITCH - GAP}V${y.toFixed(1)}L${x} ${(y + CUT).toFixed(1)}Z`
   }
-  let p = 'M0 0'
-  for (let x = 0; x <= W; x += 4) p += `L${x} ${y(x).toFixed(1)}`
-  return `${p}L${W} 0Z`
+  return p
 }
-const shine = (drips, k) => drips.filter((d) => d.len > 46).map((d) => {
-  const l = d.len * k(d), x = d.x - d.w * 0.38
-  return `M${x.toFixed(1)} ${(l * 0.55 + 6).toFixed(1)}L${x.toFixed(1)} ${(l * 0.88 + 5).toFixed(1)}`
-}).join('')
 
-export function Drip({ seed = 1, color = '#000', gloss = '#fff', height = 160, live = true }) {
-  const drips = useState(() => makeDrips(seed))[0]
+export function Blades({ seed = 1, color = '#000', height = 120, live = true }) {
   const svg = useRef(null)
-  const full = () => 1
   useEffect(() => {
     if (!live || reduced()) return
-    const el = svg.current, [body, hi] = el.querySelectorAll('path')
-    let raf = 0, cur = 0.2, vel = 0, t0 = performance.now()
+    const el = svg.current, path = el.firstElementChild
+    let raf = 0, cur = 0, last = 0
     const tick = (now) => {
       raf = requestAnimationFrame(tick)
-      const top = el.getBoundingClientRect().top
-      const goal = Math.min(1, Math.max(0.12, 1.12 - top / innerHeight))
-      vel = (vel + (goal - cur) * 0.03) * 0.86
-      cur += vel
-      const t = (now - t0) / 1000
-      const k = (d) => Math.max(0.05, cur * (0.55 + 0.45 * Math.min(1, cur + d.lag * 0.4)) + Math.sin(t * (0.5 + d.lag) + d.lag * 20) * 0.045)
-      body.setAttribute('d', edge(drips, k, height))
-      hi.setAttribute('d', shine(drips, k))
+      const goal = Math.min(1, Math.max(0, 1.1 - el.getBoundingClientRect().top / innerHeight))
+      cur += (goal - cur) * (1 - Math.exp(-Math.min(0.1, (now - last) / 1000) * 5)); last = now
+      path.setAttribute('d', blades(seed, cur, cur * 2.4 + now * 0.00035, height))
     }
-    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); raf = 0; if (e.isIntersecting) raf = requestAnimationFrame(tick) })
+    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick) } })
     io.observe(el)
     return () => { io.disconnect(); cancelAnimationFrame(raf) }
-  }, [drips, height, live])
+  }, [seed, height, live])
   return (
-    <svg ref={svg} className="drip" viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="xMidYMin slice" style={{ height }} aria-hidden="true">
-      <path d={edge(drips, full, height)} fill={color} />
-      <path d={shine(drips, full)} stroke={gloss} strokeWidth="2.5" strokeLinecap="round" opacity=".55" fill="none" />
+    <svg ref={svg} className="blades" viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="xMidYMin slice" style={{ height }} aria-hidden="true">
+      <path d={blades(seed, 1, 2.4, height)} fill={color} />
     </svg>
   )
 }
