@@ -3,7 +3,6 @@ export const SITE = {
   name: 'K76 Business Solutions',
   phone: '+91 91762 37622',
   phoneHref: 'tel:+919176237622',
-  whatsapp: '919176237622',
   email: 'hello@k76.in',
   hours: 'Monday to Sunday, 10am to 10pm IST',
   address: { street: 'Industrial Estate, Perungudi', locality: 'Chennai', region: 'Tamil Nadu', zip: '600096' },
@@ -13,6 +12,17 @@ export const SITE = {
     ['Facebook', 'https://www.facebook.com/share/1bKEAMxf8T/'],
     ['X', 'https://x.com/k76bs'],
   ],
+}
+
+export const FOUNDER = {
+  name: 'Pearari Krishnan K',
+  role: 'Founder & CEO',
+  bio: [
+    'Pearari started K76 in 2021 with one aim: to give growing businesses a single team for marketing, branding, software and AI, instead of a different supplier for each.',
+    'As CEO, Pearari keeps the company focused on the question that matters most to a client: did the business grow, and can we show it?',
+  ],
+  quote: 'Technology should empower businesses to grow faster, not become another problem to manage.',
+  linkedin: 'https://www.linkedin.com/in/pearari-krishnan-k-3012a3245',
 }
 
 export const NAV = [['Services', '/services'], ['About', '/about'], ['Blog', '/blog'], ['Careers', '/careers'], ['Contact', '/contact']]
@@ -33,7 +43,7 @@ export const VALUES = [
 
 export const QUOTES = [
   ['K76 helped us increase online presence and generate quality leads, month after month.', 'Ebin Clement', 'Founder, JCS'],
-  ['Their software team delivered our CRM beyond expectations, on time and on budget.', 'Raj Kumar', 'GM, Govt Society Tenkasi'],
+  ['Their software team delivered our CRM beyond expectations, on time and on budget.', 'Raj Kumar', 'GM, Govt Society'],
   ['Professional, responsive and highly skilled. They feel like an in-house team.', 'Anbazhagan R', 'Director, Anbalayaas'],
   ['Excellent branding and marketing strategy. Our reposition completely changed the game.', 'Sneha', 'CMO, FrenchCafe'],
 ]
@@ -42,11 +52,11 @@ export const INDUSTRIES = ['Education', 'Healthcare', 'Real estate', 'E-commerce
 
 export const ROLES = [
   ['Senior Full-Stack Engineer', 'Remote, India', 'Full-time'],
-  ['Performance Marketer', 'Hybrid, Delhi', 'Full-time'],
+  ['Performance Marketer', 'Hybrid, Chennai', 'Full-time'],
   ['Brand & UI Designer', 'Remote, India', 'Full-time'],
   ['AI Automation Engineer', 'Remote, India', 'Full-time'],
   ['Content Strategist', 'Remote, India', 'Contract'],
-  ['Marketing Intern', 'Hybrid, Delhi', 'Internship'],
+  ['Marketing Intern', 'Hybrid, Chennai', 'Internship'],
 ]
 
 export const BENEFITS = [
@@ -59,8 +69,8 @@ export const BENEFITS = [
 export const SERVICES = [
   {
     slug: 'digital-marketing', name: 'Digital Marketing', short: 'SEO, paid ads, social media and content that bring in qualified enquiries.',
-    title: 'Digital Marketing Company in Chennai & Tenkasi | K76',
-    desc: 'SEO, Google Ads, Meta Ads, social media and lead generation from K76. Campaigns planned around enquiries and sales, with weekly reporting.',
+    title: 'Digital Marketing Company in India | K76',
+    desc: 'SEO, Google Ads, Meta Ads, social media and lead generation for businesses across India. Campaigns planned around enquiries, with weekly reporting.',
     h1: 'Marketing that fills the pipeline.',
     intro: 'Reach is easy to buy and hard to bank. We run search, social and paid campaigns as one system, and we measure that system in enquiries and sales.',
     body: [
@@ -72,7 +82,7 @@ export const SERVICES = [
   },
   {
     slug: 'software-development', name: 'Software Development', short: 'Websites, online stores, CRM, ERP and mobile apps built around how you work.',
-    title: 'Software & Website Development Company | K76 Chennai',
+    title: 'Software & Website Development Company in India | K76',
     desc: 'Business websites, e-commerce, CRM, ERP and mobile apps built by K76. Custom software for schools, hospitals and growing companies in India.',
     h1: 'Software that fits the way you work.',
     intro: 'From a five-page website to a full ERP, we design and build software around your process, so your team does not have to bend around the tool.',
@@ -85,8 +95,8 @@ export const SERVICES = [
   },
   {
     slug: 'branding-design', name: 'Branding & Design', short: 'Logos, identity, packaging and interfaces that people recognise and trust.',
-    title: 'Branding & UI/UX Design Agency in Chennai | K76',
-    desc: 'Logo and identity design, UI/UX, packaging, brand guidelines and video from K76. One consistent brand across your site, shelf and screen.',
+    title: 'Branding & UI/UX Design Agency in India | K76',
+    desc: 'Logo and identity design, UI/UX, packaging, brand guidelines and video for businesses in India. One consistent brand across site, shelf and screen.',
     h1: 'A brand people remember.',
     intro: 'Customers decide how seriously to take you before they read a word. We build identities that look right on a signboard, a shipping box and a phone screen.',
     body: [
@@ -98,8 +108,8 @@ export const SERVICES = [
   },
   {
     slug: 'ai-solutions', name: 'AI Solutions', short: 'Chatbots, WhatsApp automation and AI agents that take over repetitive work.',
-    title: 'AI Automation & WhatsApp Chatbot Services | K76',
-    desc: 'AI chatbots, WhatsApp automation, CRM workflows and custom AI agents from K76. Reply faster, follow up every lead and save staff hours.',
+    title: 'AI Automation & WhatsApp Chatbots in India | K76',
+    desc: 'AI chatbots, WhatsApp automation, CRM workflows and custom AI agents for businesses in India. Reply faster, follow up every lead and save staff hours.',
     h1: 'Let the routine work run itself.',
     intro: 'Every business has work that is important, repetitive and always late. We build AI assistants and automations that do it on time, and hand over to a person when judgement is needed.',
     body: [
@@ -111,8 +121,8 @@ export const SERVICES = [
   },
   {
     slug: 'business-consulting', name: 'Business Consulting', short: 'Strategy, market entry and operations advice from people who also build.',
-    title: 'Business Consulting for Growing Companies | K76',
-    desc: 'Growth strategy, go-to-market planning and operations consulting from K76, for founders and growing businesses in Chennai, Tenkasi and across India.',
+    title: 'Business Consulting Services in India | K76',
+    desc: 'Growth strategy, go-to-market planning and operations consulting from K76, for founders and growing businesses across India.',
     h1: 'A clear plan, then the work.',
     intro: 'Advice is only useful if someone can carry it out. Our consultants work beside our engineers and marketers, so the plan you receive is one we know how to deliver.',
     body: [
@@ -124,8 +134,8 @@ export const SERVICES = [
   },
   {
     slug: 'growth-analytics', name: 'Growth Analytics', short: 'Dashboards and tracking that show which work is paying for itself.',
-    title: 'Marketing Analytics & Business Dashboards | K76',
-    desc: 'Dashboards, conversion tracking, attribution and reporting by K76. See which channels bring customers and what each one costs you.',
+    title: 'Marketing Analytics & Dashboards in India | K76',
+    desc: 'Dashboards, conversion tracking, attribution and reporting for businesses in India. See which channels bring customers and what each one costs you.',
     h1: 'Know what is working.',
     intro: 'If three reports give three different numbers, nobody trusts any of them. We set up tracking properly and bring the figures that matter into one place.',
     body: [

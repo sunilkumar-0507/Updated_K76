@@ -147,17 +147,17 @@ export const Faqs = ({ items }) => (
   <div className="faqs">{items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
 )
 
-/* ---------- WhatsApp enquiry form ---------- */
-export function WhatsAppForm({ heading, source, fields, submit, whatsapp, email }) {
-  const [link, setLink] = useState('')
-  const [text, setText] = useState('')
+/* ---------- Enquiry form: writes an email to K76 in the visitor's own mail app ---------- */
+export function EmailForm({ heading, fields, submit, email }) {
+  const [gmail, setGmail] = useState('')
   const onSubmit = (e) => {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
-    const body = [`*${heading}*`, ...fields.map((f) => [f.label, (data.get(f.name) || '').trim()]).filter((r) => r[1]).map(([l, v]) => `${l}: ${v}`), `Sent from ${source}`].join('\n\n')
-    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`
-    setText(body); setLink(url)
-    window.open(url, '_blank', 'noopener')
+    const val = (n) => (data.get(n) || '').trim()
+    const subject = encodeURIComponent(`${heading}: ${val('service') || val('role')} - ${val('name')}`)
+    const body = encodeURIComponent(fields.map((f) => [f.label, val(f.name)]).filter((r) => r[1]).map(([l, v]) => `${l}: ${v}`).join('\r\n\r\n'))
+    setGmail(`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`)
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
   }
   return (
     <form className="form glass" onSubmit={onSubmit}>
@@ -174,10 +174,10 @@ export function WhatsAppForm({ heading, source, fields, submit, whatsapp, email 
       ))}
       <div className="wide form-end">
         <Button type="submit">{submit}</Button>
-        <p>This opens WhatsApp with your details filled in. Press send there to reach us.</p>
+        <p>This opens your email app with your details filled in. Press send there to reach us.</p>
       </div>
       <p className="wide form-status" role="status">
-        {link && <>Your message is ready in WhatsApp. If it did not open, <a href={link} target="_blank" rel="noopener noreferrer">open it here</a> or <a href={`mailto:${email}?subject=${encodeURIComponent(heading)}&body=${encodeURIComponent(text)}`}>send it by email</a>.</>}
+        {gmail && <>Your email to {email} is ready. Press send in your email app. If it did not open, <a href={gmail} target="_blank" rel="noopener noreferrer">send it with Gmail</a>.</>}
       </p>
     </form>
   )

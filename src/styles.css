@@ -219,16 +219,21 @@ figcaption b { color: var(--fg); display: block; }
 address { font-style: normal; color: var(--soft); }
 .map { width: 100%; height: 440px; border: 0; filter: grayscale(1) contrast(1.1); background: #eee; }
 
+/* Founder */
+.founder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem clamp(2rem, 7vw, 8rem); align-items: center; }
+.founder img { display: block; width: 100%; height: auto; border-radius: 18px; filter: grayscale(1) contrast(1.05); }
+.founder-role { margin: .75rem 0 2rem; font-size: 1.15rem; color: var(--mist); }
+.founder .prose { color: var(--soft); }
+.founder blockquote { margin: 2.25rem 0; padding-top: 2.25rem; border-top: 1px solid var(--line); font-size: clamp(1.25rem, 1.9vw, 1.7rem); font-weight: 300; line-height: 1.5; max-width: 30ch; }
+
 /* Footer */
-.site-footer { border-top: 1px solid #333; padding-top: 6rem; }
-.foot-grid { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 2.5rem; }
-.foot-grid h2 { font-size: 1rem; letter-spacing: 0; font-weight: 500; margin-bottom: 1rem; }
-.foot-grid a { color: #b4b4b4; text-decoration: none; display: inline-block; padding-block: .3rem; }
-.foot-grid a:hover { color: #fff; text-decoration: underline; }
-.foot-mark { margin-top: clamp(3rem, 7vw, 7rem); }
-.foot-mark { color: var(--mist); }
-.foot-mark svg { width: 100%; height: auto; }
-.legal { color: #b4b4b4; padding-block: 2rem; font-size: .95rem; }
+.site-footer { border-top: 1px solid #333; padding-block: 2.25rem; }
+.foot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .9rem 3rem; font-size: .95rem; color: #b4b4b4; }
+.foot > :nth-child(even) { justify-self: end; }
+.foot nav, .foot-reach, .foot-social { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.foot a { color: #d6d6d6; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; }
+.foot a:hover { color: #fff; text-decoration: underline; }
+.foot-logo svg { width: 92px; height: auto; color: var(--mist); }
 
 /* Route change: a curtain of blades */
 .curtain { position: fixed; z-index: 90; inset: 0; pointer-events: none; visibility: hidden; transform: translateY(calc(-100% - 160px)); }
@@ -266,8 +271,7 @@ address { font-style: normal; color: var(--soft); }
   .menu-extra { display: grid; gap: .85rem; margin-top: 1.75rem; padding-bottom: 1rem; max-width: 26rem; }
   .site-header .menu-extra .btn { display: block; font-size: 1rem; font-weight: 700; letter-spacing: -.01em; padding: 0; background-color: var(--mist); text-align: center; }
   .menu-extra .btn span { padding: 1.15rem 1.5rem; }
-  .foot-grid a, .contact-list a, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
-  .foot-grid li { line-height: 1.3; }
+  .foot a, .contact-list a, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   .contact-list div { align-items: center; padding-block: .4rem; min-height: 56px; }
   .filters button { min-height: 46px; }
   .link { min-height: 44px; }
@@ -279,8 +283,16 @@ address { font-style: normal; color: var(--soft); }
   .rows a { grid-template-columns: 1fr auto; gap: .5rem 1rem; }
   .rows p { grid-column: 1; }
   .rows .arrow { grid-column: 2; grid-row: 1 / 3; }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
-  .foot-grid > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .site-footer { padding-block: 1.75rem; }
+  .founder { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr; gap: .15rem; }
+  .foot > :nth-child(even) { justify-self: start; }
+  .foot nav, .foot-reach, .foot-social { gap: 0 clamp(.8rem, 4.2vw, 1.75rem); }
+  .foot nav { margin-top: .5rem; gap: 0 .7rem; font-size: .9rem; }
+  .foot > p { order: 1; margin-top: .4rem; }
 }
 @media (max-width: 560px) {
   .pairs, .steps, .form { grid-template-columns: 1fr; }
@@ -314,6 +326,6 @@ address { font-style: normal; color: var(--soft); }
   .hero .actions { margin-top: 1.25rem; }
 }
 @media (pointer: coarse) {
-  .foot-grid a, .contact-list a, .crumbs a, .site-header nav > a, .link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .foot a, .contact-list a, .crumbs a, .site-header nav > a, .link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }

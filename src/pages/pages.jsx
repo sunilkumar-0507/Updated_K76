@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
-import { SITE, SERVICES, PROCESS, VALUES, QUOTES, INDUSTRIES, ROLES, BENEFITS } from '../data/site.js'
+import { FOUNDER, SITE, SERVICES, PROCESS, VALUES, QUOTES, INDUSTRIES, ROLES, BENEFITS } from '../data/site.js'
 import { POSTS, readTime } from '../data/posts.js'
-import { Arrow, Button, CTA, Blades, Faqs, PageHero, Monolith, WhatsAppForm } from '../components/ui.jsx'
+import { Arrow, Button, CTA, Blades, Faqs, PageHero, Monolith, EmailForm } from '../components/ui.jsx'
 
 const ServiceRows = ({ skip }) => (
   <ul className="rows">
@@ -23,7 +23,7 @@ export function Home() {
         <Monolith />
         <div className="wrap hero-copy">
           <h1><span>Build smarter. </span><span>Market better. </span><span>Grow faster.</span></h1>
-          <p className="lede">K76 is one team for digital marketing, software, branding and AI automation. We help businesses in Chennai, Tenkasi and across India grow.</p>
+          <p className="lede">K76 is one team for digital marketing, software, branding and AI automation. We help businesses across India grow.</p>
           <div className="actions"><Button to="/contact">Get a free consultation</Button><Button to="/services" ghost>See our services</Button></div>
         </div>
       </section>
@@ -76,7 +76,17 @@ export function About() {
         <h2 data-reveal>How K76 began</h2>
         <div className="prose" data-reveal>
           <p>We started in 2021 as a three-person studio with a simple frustration. The businesses we met had an agency for marketing, a freelancer for the website, a designer for the brand and “someone” for automation. Nothing connected, and when something went wrong nobody owned it.</p>
-          <p>So we built the partner we wished existed. Today we deliver websites, CRMs, brand identities, advertising campaigns and AI automations for founders and growing companies across India, from Tenkasi to Chennai and beyond.</p>
+          <p>So we built the partner we wished existed. Today we deliver websites, CRMs, brand identities, advertising campaigns and AI automations for founders and growing companies across India.</p>
+        </div>
+      </section>
+      <section className="dark wrap section founder" aria-labelledby="founder">
+        <img src="/img/founder.webp" srcSet="/img/founder-sm.webp 560w, /img/founder.webp 886w" sizes="(max-width: 760px) 86vw, 36vw" width="886" height="1108" loading="lazy" alt={`${FOUNDER.name}, ${FOUNDER.role} of K76 Business Solutions`} data-reveal />
+        <div data-reveal>
+          <h2 id="founder">{FOUNDER.name}</h2>
+          <p className="founder-role">{FOUNDER.role}</p>
+          <div className="prose">{FOUNDER.bio.map((p) => <p key={p}>{p}</p>)}</div>
+          <blockquote>“{FOUNDER.quote}”</blockquote>
+          <a className="link" href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Arrow /></a>
         </div>
       </section>
       <section className="light has-blades">
@@ -229,7 +239,7 @@ export function Careers() {
         <Blades seed={18} color="#fff" />
         <div className="wrap section split">
           <div><h2>Apply</h2><p className="muted">Tell us about yourself and the role you want. We read every application.</p></div>
-          <WhatsAppForm heading="Job application" source="K76 Careers page" whatsapp={SITE.whatsapp} email={SITE.email} submit="Send application"
+          <EmailForm heading="Job application" email={SITE.email} submit="Send application"
             fields={[...PERSON, { name: 'role', label: 'Role', required: true, options: ROLES.map((r) => r[0]), defaultValue: role }, { name: 'link', label: 'Portfolio, LinkedIn or CV link', type: 'url', wide: true, placeholder: 'https://' }, { name: 'message', label: 'Why this role?', area: true, required: true }]} />
         </div>
       </section>
@@ -249,12 +259,11 @@ export function Contact() {
           <p className="lede">Tell us what you are working on. We reply within one business day, and the first 30-minute consultation is free.</p>
           <dl className="contact-list">
             <div><dt>Phone</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd></div>
-            <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer">Message us</a></dd></div>
             <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
             <div><dt>Hours</dt><dd>{SITE.hours}</dd></div>
           </dl>
         </div>
-        <WhatsAppForm heading="New project enquiry" source="the K76 website" whatsapp={SITE.whatsapp} email={SITE.email} submit="Send enquiry"
+        <EmailForm heading="New project enquiry" email={SITE.email} submit="Send enquiry"
           fields={[...PERSON, { name: 'business', label: 'Business name', autoComplete: 'organization' }, { name: 'service', label: 'Service', wide: true, required: true, options: [...SERVICES.map((s) => s.name), 'Not sure yet'], defaultValue: service }, { name: 'message', label: 'Your project, goals and timeline', area: true, required: true }]} />
       </section>
       <section className="light mist glow has-blades"><Blades seed={22} />
@@ -262,7 +271,7 @@ export function Contact() {
           <div><h2>Our office</h2>
             <address className="office">{SITE.address.street}, {SITE.address.locality}, {SITE.address.region} {SITE.address.zip}</address>
           </div>
-          <iframe className="map" title="Map of the K76 office in Perungudi, Chennai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Industrial+Estate,+Perungudi,+Chennai,+Tamil+Nadu+600096&output=embed" />
+          <iframe className="map" title="Map of the K76 office" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Industrial+Estate,+Perungudi,+Chennai,+Tamil+Nadu+600096&output=embed" />
         </div>
       </section>
     </>

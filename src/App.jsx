@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
-import { NAV, SERVICES, SITE } from './data/site.js'
+import { NAV, SITE } from './data/site.js'
 import { seoFor } from './data/seo.js'
 import { Button, Blades, Logo, Splash, reduced } from './components/ui.jsx'
 import * as P from './pages/pages.jsx'
@@ -36,14 +36,14 @@ function Header({ path }) {
 
 const Footer = () => (
   <footer className="dark site-footer">
-    <div className="wrap foot-grid">
-      <div><h2>Services</h2><ul>{SERVICES.map((s) => <li key={s.slug}><Link to={`/services/${s.slug}`}>{s.name}</Link></li>)}</ul></div>
-      <div><h2>Company</h2><ul>{NAV.slice(1).map(([n, to]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
-      <div><h2>Contact</h2><ul><li><a href={SITE.phoneHref}>{SITE.phone}</a></li><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>{SITE.social.map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noopener noreferrer">{n}</a></li>)}</ul></div>
-      <div><h2>Office</h2><address>{SITE.address.street}, {SITE.address.locality}, {SITE.address.region} {SITE.address.zip}</address></div>
+    <div className="wrap foot">
+      <Link to="/" className="foot-logo" aria-label="K76 home"><Logo title="K76 Business Solutions" /></Link>
+      <nav aria-label="Footer">{NAV.map(([n, to]) => <Link key={to} to={to}>{n}</Link>)}</nav>
+      <address>{SITE.address.street}, {SITE.address.locality}, {SITE.address.region} {SITE.address.zip}</address>
+      <div className="foot-reach"><a href={`mailto:${SITE.email}`}>{SITE.email}</a><a href={SITE.phoneHref}>{SITE.phone}</a></div>
+      <p>© 2026 K76 Business Solutions</p>
+      <div className="foot-social">{SITE.social.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}</div>
     </div>
-    <div className="wrap foot-mark"><Logo title="K76 Business Solutions" /></div>
-    <p className="wrap legal">© 2026 K76 Business Solutions. All rights reserved.</p>
   </footer>
 )
 
